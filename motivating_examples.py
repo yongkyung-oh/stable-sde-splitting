@@ -1,4 +1,4 @@
-"""Figure 1 and Tables 2-4: motivating examples with exact solutions.
+"""Motivating examples with exact solutions (Figure 1, Tables 2-4).
 
 (a) Geometric Brownian motion dZ = -mZ dt + sigma Z dW, m = 1, sigma^2 = 6, Z0 = 1. Exactly,
     W1(Law(Z_t), delta_0) = E|Z_t| = e^{-mt}. The bound of Oh et al. (2024, Thm 3.6(i)) with prefactor 2 is
@@ -7,7 +7,7 @@
 (b) Additive noise (Ornstein-Uhlenbeck) dZ = -mZ dt + sigma dW, m = 1. The W1 distance between the laws started
     at 1 and 0 is e^{-mt} for the SDE and |1-mh|^n for EM, for every sigma, because the noise cancels in the
     difference. Checked with the empirical W1 of two independent samples (sorted coupling).
-(c) Positivity for GBM, m = 1, sigma^2 = 2, T = 4: share of EM paths with a negative state at some grid time,
+(c) Positivity for GBM, m = 1, sigma^2 = 2, T = 4. Share of EM paths with a negative state at some grid time,
     Monte Carlo with a Wilson 95% CI, against the exact value 1-(1-p)^N, p = Phi((mh-1)/(sigma sqrt h)).
     The exact solution and the split scheme stay positive.
 """

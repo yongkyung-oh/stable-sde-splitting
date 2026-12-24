@@ -18,7 +18,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-To retrain the classifiers, install the CPU wheel of torch, which is much smaller than the default CUDA build:
+To retrain the classifiers, install the CPU wheel of torch, which is much smaller than the default CUDA build.
 
 ```bash
 pip install -r requirements-classification.txt --extra-index-url https://download.pytorch.org/whl/cpu
@@ -33,4 +33,4 @@ pip install -r requirements-classification.txt --extra-index-url https://downloa
 
 ## Floating-point differences
 
-The stored classifier runs were trained with the same code, seeds and torch 2.6.0 on three different CPUs: one for the LNSDE- and GSDE-type runs at h = 0.25, 1 and 2, one for those at h = 0.5, and one for the LSDE-type runs. Each run file records its torch build. Floating-point differences between CPUs can change a test accuracy by one test series (0.005), so a retrained cell mean can differ slightly from Table 7. The Monte Carlo experiments use numpy only and are deterministic given their seeds.
+The stored classifier runs were trained with the same code, seeds and torch 2.6.0 on three different CPUs, one for the LNSDE- and GSDE-type runs at h = 0.25, 1 and 2, one for those at h = 0.5 and one for the LSDE-type runs. Each run file records its torch build. Floating-point differences between CPUs can change a test accuracy by one test series (0.005), so a retrained cell mean can differ slightly from Table 7. The Monte Carlo experiments use numpy only and are deterministic given their seeds.

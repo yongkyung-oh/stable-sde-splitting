@@ -1,4 +1,4 @@
-"""Figure 3a and Table 1: one-step W1 factor of dZ = -mZ dt + sigma Z dW, EM against the split scheme."""
+"""One-step W1 factor of dZ = -mZ dt + sigma Z dW, EM against the split scheme (Figure 3a, Table 1)."""
 import json, numpy as np, sys
 from common import *
 rng = np.random.default_rng(0)

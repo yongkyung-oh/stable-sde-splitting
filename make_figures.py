@@ -41,7 +41,7 @@ u = json.load(open("out/uncertainty.json")); mo = json.load(open("out/motivating
 agg = json.load(open("out/classification_agg.json")); pd = json.load(open("out/classification_paired.json"))
 
 
-# Figure 3: Euler-Maruyama against the split scheme (scalar linear model; coupled paths of the nonlinear model)
+# Figure 3 compares Euler-Maruyama with the split scheme (scalar linear model, coupled paths of the nonlinear model)
 fig, ax = panel()
 shades = {"0.5": "#F2A27A", "2.0": "#D55E00", "6.0": "#8A2E00"}
 r = sl["0.5"]; h = np.array([x["h"] for x in r])
@@ -96,7 +96,7 @@ ax.plot([], [], color="black", ls="--", lw=LW, label=r"$h=0.5$"); ax.plot([], []
 ax.legend(loc="upper center", ncol=2, handlelength=1.6, columnspacing=1.0, borderaxespad=0.1)
 save(fig, ax, "fig3c")
 
-# Figure 4: geometric-model positivity and convergence test (intervals from uncertainty.py)
+# Figure 4 shows positivity of the geometric model and the convergence test (intervals from uncertainty.py)
 geo_u = u["geometric"]; hk = ["0.05", "0.1", "0.2", "0.5", "1.0"]; hv = [float(k) for k in hk]
 fig, ax = panel()
 for nm, ci, col, mk in (("neg_split", "split_ci", C_SP, "s"), ("neg_em", "em_ci", C_EM, "o")):
@@ -135,7 +135,7 @@ ax.text(0.09, conv["split"][3]*0.95, "split", color=C_SP, fontsize=LAB, ha="left
 ax.set_ylim(2e-4, 0.4)
 save(fig, ax, "fig4c")
 
-# Figure 5: trained classifiers (h = 0.25, 0.5, 1, 2), markers only
+# Figure 5 shows the trained classifiers (h = 0.25, 0.5, 1, 2), markers only
 hs5 = [0.25, 0.5, 1.0, 2.0]; xt = ["0.25", "0.5", "1", "2"]
 def xaxis5(ax):
     ax.set_xscale("log"); ax.set_xticks(hs5); ax.set_xticklabels(xt); logminor(ax.xaxis); ax.set_xlim(0.19, 2.65)
@@ -219,7 +219,7 @@ ax.text(0.14, 0.45, "EM", color=C_EM, fontsize=LAB, ha="left"); ax.text(0.45, 0.
 ax.text(1.0, 0.07, "split", color=C_SP, fontsize=LAB, ha="center")
 finish_n(ax, WN-L-R); fig.savefig(F+"fig1b.pdf"); plt.close(fig)
 
-# Factor maps (closed forms): EM rho(h, sigma^2) from Proposition 3.5 / eq. (16); split with the exact drift flow kappa = e^{-mh}.
+# Factor maps from the closed forms, EM rho(h, sigma^2) from Proposition 3.5 and eq. (16), split with the exact drift flow kappa = e^{-mh}.
 from common import em_w1_factor
 m = 1.0
 hh = np.linspace(0.005, 3.0, 400); ss = np.linspace(0.0, 4.0, 320)

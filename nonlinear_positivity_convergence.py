@@ -32,7 +32,7 @@ softplus = lambda z: np.log1p(np.exp(-np.abs(z))) + np.maximum(z, 0)   # c(z) >=
 geo = {}
 def drift_pos(z): return -a*z + 0.5*softplus(z - 1.0) + 0.3   # sign-preserving ODE on orthant (c>=0)
 def sp_drift_step(z, h):
-    # exact flow for linear part, frozen c: z' = e^{-a h} z + (1-e^{-a h}) c(z)/a  (positive if z>0, c>=0)
+    # exact flow for the linear part with c frozen, z' = e^{-a h} z + (1-e^{-a h}) c(z)/a  (positive if z>0, c>=0)
     c = 0.5*softplus(z - 1.0) + 0.3
     return np.exp(-a*h)*z + (1-np.exp(-a*h))*c/a
 for h in (0.05, 0.1, 0.2, 0.5, 1.0):

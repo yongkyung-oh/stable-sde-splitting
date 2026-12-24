@@ -60,7 +60,7 @@ class Net(nn.Module):
         self.head = nn.Linear(d, 2)
     def a(self): return F.softplus(self.a_raw) + 1e-3
     def sigma(self): return F.softplus(self.s_raw)
-    def g(self, z):    # nonlinear drift part: bounded (lsde, lnsde) or nonnegative (gsde)
+    def g(self, z):    # nonlinear drift part, bounded (lsde, lnsde) or nonnegative (gsde)
         u = self.mlp(z)
         return 0.5*F.softplus(u) if self.model == "gsde" else 0.5*torch.tanh(u)
     def step(self, z, hi, xi):

@@ -1,4 +1,4 @@
-"""Figure 3b-c and Table 6: coupled paths of the nonlinear model.
+"""Coupled paths of the nonlinear model (Figure 3b-c, Table 6).
 
 (a) One coupled pair in coordinate 3 (f(z) = -2z + sin z, sigma = 1, x0 = 0.5, y0 = 3) under EM and the split
     scheme with an implicit Euler drift step, on the same Brownian increments (Figure 3b).

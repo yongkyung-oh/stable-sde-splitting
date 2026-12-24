@@ -1,4 +1,4 @@
-"""Helpers shared by the Monte Carlo scripts: closed-form EM factor, test drifts, one-step maps."""
+"""Helpers shared by the Monte Carlo scripts (closed-form EM factor, test drifts, one-step maps)."""
 import numpy as np
 from math import erf, exp, sqrt, pi
 

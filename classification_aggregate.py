@@ -29,7 +29,7 @@ for m in ("lnsde", "gsde", "lsde"):
         print(f"paired {m} h={h}: {mean:+.4f} [{mean-t*se:+.4f}, {mean+t*se:+.4f}]")
 out["max_abs_mean"] = max(abs(v["mean"]) for k, v in out.items() if "|" in k)
 print("max |mean diff|", out["max_abs_mean"])
-# LSDE-type control: with additive noise and the same explicit drift step, the split update equals the Euler-Maruyama update
+# LSDE-type control. With additive noise and the same explicit drift step, the split update equals the Euler-Maruyama update
 byk = {(r["model"], r["solver"], r["h"], r["seed"]): r for r in rows}
 pairs = [(byk[("lsde", "em", h, s)], byk[("lsde", "split", h, s)]) for h in (0.25, 0.5, 1.0, 2.0) for s in range(5)]
 out["lsde_runs_identical"] = all(a["log"] == b["log"] and a["test_acc"] == b["test_acc"] and a["test_loss"] == b["test_loss"] for a, b in pairs)

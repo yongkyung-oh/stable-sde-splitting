@@ -2,13 +2,13 @@
 
 Reruns the scalar linear model (seed 0) and the nonlinear, geometric and convergence blocks (seed 1) with the
 seeds and draw order of scalar_linear.py and nonlinear_positivity_convergence.py, checks that every stored value
-is reproduced, and adds:
-  scalar linear: standard errors of the one-step factors (95% CI = mean +- 1.96 se);
-  geometric: Wilson 95% intervals for the negative-path share, and all per-path minima at h = 0.1 for the
-      empirical CDF with a DKW 95% band;
-  convergence: per-path absolute errors (95% CI = mean +- 1.96 se) and the extra step h = 2^-1 on the same fine
-      increments, so the values for h <= 2^-2 and the fitted slopes are unchanged;
-  classification: per-seed share of training batches with a negative latent coordinate.
+is reproduced, and adds
+  - standard errors of the one-step factors of the scalar linear model (95% CI = mean +- 1.96 se);
+  - Wilson 95% intervals for the negative-path share of the geometric model, and all its per-path minima at
+    h = 0.1 for the empirical CDF with a DKW 95% band;
+  - per-path absolute errors of the convergence test (95% CI = mean +- 1.96 se) and the extra step h = 2^-1 on
+    the same fine increments, so the values for h <= 2^-2 and the fitted slopes are unchanged;
+  - the per-seed share of training batches with a negative latent coordinate in the classification runs.
 """
 import json, glob, numpy as np
 from math import sqrt

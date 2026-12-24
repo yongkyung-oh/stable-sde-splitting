@@ -9,7 +9,7 @@ Code for the paper *Step-Size-Uniform Wasserstein Contraction for Multiplicative
 
 ## Overview
 
-The paper couples two solutions of a neural SDE with multiplicative noise through a shared Brownian motion and asks whether the solver keeps them contracting. A split-step integrator that solves the noise exactly contracts the Wasserstein-1 distance at every step size, while Euler–Maruyama loses the contraction at coarse steps. The scripts regenerate every figure and table: Monte Carlo experiments on exactly solvable and nonlinear models, and a small classification experiment with trained LSDE-, LNSDE- and GSDE-type models.
+The paper couples two solutions of a neural SDE with multiplicative noise through a shared Brownian motion and asks whether the solver keeps them contracting. A split-step integrator that solves the noise exactly contracts the Wasserstein-1 distance at every step size, while Euler–Maruyama loses the contraction at coarse steps. The scripts regenerate every figure and table, from Monte Carlo experiments on exactly solvable and nonlinear models to a small classification experiment with trained LSDE-, LNSDE- and GSDE-type models.
 
 ## Quick start
 
@@ -63,6 +63,10 @@ Table 5 lists experiment settings and has no script. `make_tables.py` writes the
     └── environment.md                    versions, CPU install of torch, platform notes
 ```
 
+## Related
+
+The paper builds on *Stable Neural Stochastic Differential Equations in Analyzing Irregular Time Series Data* by YongKyung Oh, Dong-Young Lim and Sungil Kim (ICLR 2024), available on [OpenReview](https://openreview.net/forum?id=4VIgNuQ1pY) and as [arXiv:2402.14989](https://arxiv.org/abs/2402.14989). Its code is at [yongkyung-oh/Stable-Neural-SDEs](https://github.com/yongkyung-oh/Stable-Neural-SDEs).
+
 ## Citation
 
 ```bibtex
@@ -79,4 +83,4 @@ Table 5 lists experiment settings and has no script. `make_tables.py` writes the
 
 ## License
 
-MIT; see [LICENSE](LICENSE). Questions: YongKyung Oh, Pusan National University (yongkyung.oh@pusan.ac.kr).
+The code is released under the MIT license (see [LICENSE](LICENSE)). For questions, contact YongKyung Oh, Pusan National University (yongkyung.oh@pusan.ac.kr).
