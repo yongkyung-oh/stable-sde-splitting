@@ -1,0 +1,4 @@
+# Retraining the classification experiment (CPU only). Install the CPU wheel of torch:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0
+numpy==1.26.4

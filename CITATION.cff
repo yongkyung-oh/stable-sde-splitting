@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Step-Size-Uniform Wasserstein Contraction for Multiplicative-Noise Neural SDEs: Exact-Noise Splitting and a Coupling Analysis"
+type: software
+authors:
+  - family-names: Oh
+    given-names: YongKyung
+    email: yongkyung.oh@pusan.ac.kr
+    affiliation: "Data Science Major, School of BioMedical Convergence Engineering, College of Information and BioMedical Engineering, Pusan National University"
+repository-code: "https://github.com/yongkyung-oh/stable-sde-splitting"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Step-Size-Uniform Wasserstein Contraction for Multiplicative-Noise Neural SDEs: Exact-Noise Splitting and a Coupling Analysis"
+  authors:
+    - family-names: Oh
+      given-names: YongKyung
+      email: yongkyung.oh@pusan.ac.kr
+      affiliation: "Data Science Major, School of BioMedical Convergence Engineering, College of Information and BioMedical Engineering, Pusan National University"
+  year: 2026
+  notes: "arXiv preprint (link to be added)"
