@@ -8,6 +8,7 @@ Run all commands from the repository root; [environment.md](environment.md) cove
 python scalar_linear.py
 python nonlinear_positivity_convergence.py
 python coupled_paths.py
+python coupled_paths_intervals.py
 python motivating_examples.py
 python uncertainty.py
 ```
@@ -18,6 +19,8 @@ Each script writes one JSON file to `out/`. `uncertainty.py` reruns the scalar l
 - `nonlinear.reproduces_nonlinear`
 - `geometric.reproduces_geometric`
 - `convergence.reproduces_convergence`
+
+`coupled_paths_intervals.py` reruns the distance ratios of `coupled_paths.py`, so it runs after that script. Its flag `reproduces_coupled_paths` in `out/coupled_paths_intervals.json` must be `true`.
 
 ## 2. Classification experiment
 
@@ -60,7 +63,8 @@ The table files are LaTeX `tabular` bodies, listed here with the paper table eac
 | `table_gbm.tex` | Table 2 |
 | `table_positivity.tex` | Table 3 |
 | `table_additive.tex` | Table 4 |
-| `table_nonlinear_ratio.tex` | Table 6 |
+| `table_nonlinear_ratio.tex` | Table 6, point estimates |
+| `table_nonlinear_ratio_ci.tex` | Table 6 with 95% intervals |
 | `table_classification.tex` | Table 7 |
 
 Figure files are named by figure and panel, so `fig3b.pdf` is Figure 3b.
@@ -92,6 +96,7 @@ Measured on one core of a recent laptop CPU.
 | `scalar_linear.py` | 1 s | 0.1 GB |
 | `nonlinear_positivity_convergence.py` | 14 s | 0.2 GB |
 | `coupled_paths.py` | 11 s | 0.1 GB |
+| `coupled_paths_intervals.py` | 11 s | 0.1 GB |
 | `motivating_examples.py` | 3 s | 0.2 GB |
 | `uncertainty.py` | 13 s | 0.2 GB |
 | Aggregation, tables, figures | 3 s | < 0.1 GB |

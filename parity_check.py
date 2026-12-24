@@ -43,6 +43,9 @@ chk("coupled paths: split paths with ratio >1 are rare (<1/2000) and the split m
     all(c[h]["sp_frac_gt1"] < 5e-4 and c[h]["sp_mean"] < c[h]["bound"] for h in ("0.05", "0.5", "1.0", "1.5")) and q("almost no split path"))
 chk("coupled paths: most Euler paths farther apart at h=1.5; both means contract at h=0.5",
     c["1.5"]["em_frac_gt1"] > 0.5 and c["0.5"]["em_mean"] < 1 and c["0.5"]["sp_mean"] < 1 and q("most Euler paths"), f"{c['1.5']['em_frac_gt1']:.3f}")
+ci6 = load("coupled_paths_intervals.json")
+chk("coupled paths intervals: coupled_paths_intervals.py reproduces the stored means, medians and shares; split upper 95% limit below the bound, all h",
+    ci6["reproduces_coupled_paths"] and all(ci6[h]["sp_mean"]+ci6[h]["sp_hw"] < ci6[h]["bound"] and ci6[h]["em_share_ci"][0] <= ci6[h]["em_share"] <= ci6[h]["em_share_ci"][1] for h in ("0.05", "0.5", "1.0", "1.5")))
 pair6 = v["a"]; chk("coupled paths: split positive, EM path changes sign", min(pair6["sp_x"]+pair6["sp_y"]) > 0 and min(pair6["em_y"]) < 0 < max(pair6["em_y"][1:]))
 chk("coupled paths: EM factor boundary tends to h=2/m as sigma^2 -> 0", abs(v["b"]["boundary_h"][0]-2.0) < 0.01, f"{v['b']['boundary_h'][0]:.4f}")
 

@@ -1,5 +1,5 @@
 """Appendix tables as LaTeX tabular bodies. Reads out/*.json, writes out/table_*.tex."""
-import json
+import json, math
 from common import em_w1_factor
 # Table 1 (scalar linear model)
 sl=json.load(open("out/scalar_linear.json"))
@@ -24,6 +24,21 @@ for hk in ("0.05", "0.5", "1.0", "1.5"):
     L.append(rf"{float(hk):g} & {r['em_mean']:.3g} & {r['sp_mean']:.3g} & {r['bound']:.3g} & {r['em_q'][2]:.3g} & {r['sp_q'][2]:.3g} & {r['em_frac_gt1']:.4f} & {r['sp_frac_gt1']:.4f} \\")
 L += [r"\bottomrule", r"\end{tabular}"]
 open("out/table_nonlinear_ratio.tex", "w").write("\n".join(L)+"\n")
+# Table 6 with intervals (from coupled_paths_intervals.py)
+ci = json.load(open("out/coupled_paths_intervals.json"))
+def pm(mu, hw):
+    dec = max(0, 2-int(math.floor(math.log10(abs(mu)))))   # three significant digits for the mean, same decimals for the half-width
+    return rf"${mu:.{dec}f}\pm{hw:.{dec}f}$"
+def pct(p, lo_hi):
+    return rf"{100*p:.2f} [{100*lo_hi[0]:.2f}, {100*lo_hi[1]:.2f}]"
+L = [r"\begin{tabular}{rcccrrcc}", r"\toprule",
+     r"& \multicolumn{2}{c}{Mean ratio ($\pm$ 95\% CI)} & & \multicolumn{2}{c}{Median ratio} & \multicolumn{2}{c}{Share $>1$ in \% (95\% CI)} \\ \cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+     r"$h$ & EM & Split & Bound & EM & Split & EM & Split \\ \midrule"]
+for hk in ("0.05", "0.5", "1.0", "1.5"):
+    r = ci[hk]
+    L.append(rf"{float(hk):g} & {pm(r['em_mean'], r['em_hw'])} & {pm(r['sp_mean'], r['sp_hw'])} & {r['bound']:.3g} & {r['em_median']:.3g} & {r['sp_median']:.3g} & {pct(r['em_share'], r['em_share_ci'])} & {pct(r['sp_share'], r['sp_share_ci'])} \\")
+L += [r"\bottomrule", r"\end{tabular}"]
+open("out/table_nonlinear_ratio_ci.tex", "w").write("\n".join(L)+"\n")
 GBM = mo["gbm"]
 L = [r"\begin{tabular}{rrrcc}", r"\toprule", r"$t$ & Exact & Prior bound & Split (95\% CI) & EM (95\% CI) \\ \midrule"]
 for i in range(1, len(GBM["t"]), 1):

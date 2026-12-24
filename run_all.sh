@@ -8,6 +8,7 @@ mkdir -p out figs
 "$PY" scalar_linear.py      > out/scalar_linear.log
 "$PY" nonlinear_positivity_convergence.py          > out/nonlinear_positivity_convergence.log
 "$PY" coupled_paths.py      > out/coupled_paths.log
+"$PY" coupled_paths_intervals.py > out/coupled_paths_intervals.log
 "$PY" motivating_examples.py  > out/motivating_examples.log
 "$PY" uncertainty.py > out/uncertainty.log
 "$PY" classification_aggregate.py   > out/classification_aggregate.log

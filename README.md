@@ -30,7 +30,7 @@ pip install -r requirements.txt
 | Figure 1, Tables 2–4 | `motivating_examples.py` | 3 s |
 | Figure 2 | `make_figures.py` (closed forms) | < 1 s |
 | Figure 3a, Table 1 | `scalar_linear.py`, intervals from `uncertainty.py` | 1 s |
-| Figure 3b–c, Table 6 | `coupled_paths.py` | 11 s |
+| Figure 3b–c, Table 6 | `coupled_paths.py`, intervals from `coupled_paths_intervals.py` | 22 s |
 | Figure 4 | `nonlinear_positivity_convergence.py`, intervals from `uncertainty.py` | 27 s |
 | Figure 5, Table 7 | `classification_aggregate.py` on the stored runs | < 1 s |
 | Figure 5, Table 7, retrained | `classification/run_training.sh` | about 130 core-minutes |
@@ -47,6 +47,7 @@ Table 5 lists experiment settings and has no script. `make_tables.py` writes the
 ├── scalar_linear.py
 ├── nonlinear_positivity_convergence.py
 ├── coupled_paths.py
+├── coupled_paths_intervals.py
 ├── uncertainty.py
 ├── classification/
 │   ├── train.py                          one training run

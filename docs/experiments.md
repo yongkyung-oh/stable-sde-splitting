@@ -44,6 +44,16 @@ The script writes `out/coupled_paths.json`, which feeds Figure 3b–c and Table 
 - The per-path ratio ‖D_T‖₁/‖D₀‖₁ at T = 6 for the nonlinear model. The seed (1) and draw order are those of the nonlinear block, so the path means match `out/nonlinear_positivity_convergence.json` exactly.
 - The closed-form EM factor on an (h, σ²) grid. It is not plotted; `make_figures.py` draws Figure 2 from the closed form.
 
+## Intervals for Table 6 (`coupled_paths_intervals.py`)
+
+The script writes `out/coupled_paths_intervals.json`, from which `make_tables.py` writes `out/table_nonlinear_ratio_ci.tex`, the version of Table 6 with intervals.
+
+The script reruns the per-path ratios at T = 6 with the seed (1) and draw order of `coupled_paths.py` and checks that it reproduces the stored means, medians and shares. It then adds
+
+- ±1.96 standard errors for the mean ratios;
+- distribution-free 95% intervals for the medians from order statistics;
+- Wilson 95% intervals for the share of paths with ratio above one.
+
 ## Intervals (`uncertainty.py`)
 
 The script writes `out/uncertainty.json`, which holds the intervals in Figures 3a and 4.
@@ -76,7 +86,7 @@ The three model types follow LSDE, LNSDE and GSDE of Oh et al. (2024), whose ful
 | Scalar linear model | `numpy.random.default_rng` | 0 |
 | Nonlinear, geometric, convergence (one generator, in this order) | `default_rng` | 1 |
 | Coupled pair of Figure 3b | `default_rng` | 0 |
-| Distance ratios of Figure 3c and Table 6 | `default_rng`, same draws as the nonlinear block | 1 |
+| Distance ratios of Figure 3c and Table 6, and their intervals | `default_rng`, same draws as the nonlinear block | 1 |
 | Figure 1a, Table 2 | `default_rng` | 7 |
 | Table 4 | `default_rng` | 8 |
 | Figure 1b, Table 3 | `default_rng` | 9 |
