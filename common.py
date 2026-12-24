@@ -40,5 +40,5 @@ def apply_style():
         "lines.linewidth": 1.3, "lines.markersize": 3.5, "figure.figsize": (2.6, 2.0),
         "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
     })
-# colour-blind-safe (Okabe-Ito)
-C_EM = "#D55E00"; C_SP = "#0072B2"; C_SI = "#009E73"; C_REF = "#444444"
+# figure palette: split (emphasis) navy, EM vermilion, implicit drift step teal, sigma steps amber, references slate
+C_SP = "#1F3B73"; C_EM = "#D1462F"; C_SI = "#2A9D8F"; C_AM = "#E9A23B"; C_REF = "#5B6770"; C_DK = "#8C2A1C"
