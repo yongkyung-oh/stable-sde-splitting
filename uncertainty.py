@@ -1,12 +1,14 @@
-"""Uncertainty for the Monte Carlo figures and the step h=0.5 in the convergence test (numpy, CPU).
-Re-runs the scalar linear model (seed 0) and the nonlinear, geometric and convergence blocks (seed 1) with the same seeds and order of draws as scalar_linear.py and nonlinear_positivity_convergence.py,
-checks that every stored value is reproduced, and adds
-  scalar linear: standard errors of the Monte Carlo one-step factors (95% CI = mean +- 1.96 se);
-  geometric: Wilson 95% intervals for the share of paths with a negative coordinate, and the full sample of
-      per-path minima at h=0.1 (for the empirical CDF with a DKW 95% band);
-  convergence: per-path absolute errors (95% CI = mean +- 1.96 se) and the extra step h=2^-1, which uses the
-      same fine Brownian increments, so the values for h<=2^-2 and the fitted slopes are unchanged.
-  classification: per-seed share of training batches with a negative latent coordinate (from classification/results).
+"""Intervals for the Monte Carlo figures, and the step h = 0.5 of the convergence test.
+
+Reruns the scalar linear model (seed 0) and the nonlinear, geometric and convergence blocks (seed 1) with the
+seeds and draw order of scalar_linear.py and nonlinear_positivity_convergence.py, checks that every stored value
+is reproduced, and adds:
+  scalar linear: standard errors of the one-step factors (95% CI = mean +- 1.96 se);
+  geometric: Wilson 95% intervals for the negative-path share, and all per-path minima at h = 0.1 for the
+      empirical CDF with a DKW 95% band;
+  convergence: per-path absolute errors (95% CI = mean +- 1.96 se) and the extra step h = 2^-1 on the same fine
+      increments, so the values for h <= 2^-2 and the fitted slopes are unchanged;
+  classification: per-seed share of training batches with a negative latent coordinate.
 """
 import json, glob, numpy as np
 from math import sqrt
@@ -16,7 +18,7 @@ def wilson(k, n, z=1.96):
     p = k/n; d = 1+z*z/n; c = (p+z*z/(2*n))/d; w = z*sqrt(p*(1-p)/n+z*z/(4*n*n))/d; return c-w, c+w
 
 out = {}
-# ---------------- scalar linear (as scalar_linear.py) ----------------
+# Scalar linear (as scalar_linear.py)
 old1 = json.load(open("out/scalar_linear.json"))
 rng = np.random.default_rng(0); m = 1.0; NP = 400_000
 hs = np.concatenate([np.linspace(0.05, 1, 20), np.linspace(1.2, 4, 15)])
@@ -34,7 +36,7 @@ for sig2 in (0.5, 2.0, 6.0):
 sl["reproduces_scalar_linear"] = bool(ok1); out["scalar_linear"] = sl
 print("scalar linear reproduces stored means:", ok1)
 
-# ---------------- nonlinear (as nonlinear_positivity_convergence.py; needed for the order of draws) ----------------
+# Nonlinear (as nonlinear_positivity_convergence.py; needed for the order of draws)
 old = json.load(open("out/nonlinear_positivity_convergence.json"))
 rng = np.random.default_rng(1)
 d = 3; sig = np.array([0.5, 0.8, 1.0]); x0 = np.array([1.0, 2.0, 0.5]); y0 = np.array([0.2, 0.1, 3.0]); T = 6.0; P = 40000
@@ -52,7 +54,7 @@ for h in (0.05, 0.5, 1.0, 1.5):
 nl["reproduces_nonlinear"] = bool(ok2); out["nonlinear"] = nl
 print("nonlinear reproduces stored means:", ok2)
 
-# ---------------- geometric ----------------
+# Geometric
 d = 8; a = 3.0; sg = 1.0; T = 20.0; P = 4000
 softplus = lambda z: np.log1p(np.exp(-np.abs(z))) + np.maximum(z, 0)
 def drift_pos(z): return -a*z + 0.5*softplus(z - 1.0) + 0.3
@@ -80,7 +82,7 @@ for h in (0.05, 0.1, 0.2, 0.5, 1.0):
 geo["reproduces_geometric"] = bool(ok3); out["geometric"] = geo
 print("geometric reproduces stored values:", ok3)
 
-# ---------------- convergence (adds k=1, h=0.5) ----------------
+# Convergence (adds k=1, h=0.5)
 T = 1.0; P = 3000; Nf = 2**12; hf = T/Nf; s = 0.8
 z0 = np.full(P, 1.0)
 inc_f = rng.normal(0, np.sqrt(hf), (P, Nf))
@@ -106,7 +108,7 @@ out["convergence"] = conv
 print("convergence h=0.5: split", f"{conv['split'][0]:.4g} +- {1.96*conv['split_se'][0]:.2g}", "EM", f"{conv['em'][0]:.4g} +- {1.96*conv['em_se'][0]:.2g}")
 print("convergence reproduces stored values and slopes:", conv["reproduces_convergence"], f"{conv['order_split']:.3f} {conv['order_em']:.3f}")
 
-# ---------------- classification per-seed negative share ----------------
+# Classification per-seed negative share
 R = {}
 for f in glob.glob("classification/results/*.json"):
     r = json.load(open(f)); R.setdefault(f"{r['model']}|{r['solver']}|{r['h']}", []).append(r["train_batches_with_negative_state"]/r["train_batches"])

@@ -1,10 +1,12 @@
-"""Nonlinear model (l1 contraction, d=3), geometric model (positivity, d=8) and convergence test (strong order).
-One generator with seed 1 drives the three blocks in this order. numpy, CPU."""
+"""Nonlinear model (l1 contraction, d = 3), geometric model (positivity, d = 8), convergence test (strong order).
+
+One generator with seed 1 drives the three blocks in this order; uncertainty.py repeats the same draws.
+"""
 import json, numpy as np
 from common import *
 rng = np.random.default_rng(1)
 out = {}
-# ---------------- nonlinear ----------------
+# Nonlinear
 d = 3; sig = np.array([0.5, 0.8, 1.0]); m = 1.0
 x0 = np.array([1.0, 2.0, 0.5]); y0 = np.array([0.2, 0.1, 3.0]); T = 6.0; P = 40000
 nl = {}
@@ -24,7 +26,7 @@ for h in (0.05, 0.5, 1.0, 1.5):
     print(f"nonlinear h={h}: N={N} l1 ratio EM={tr['em_l1'][-1]/tr['em_l1'][0]:.4g} split={tr['sp_l1'][-1]/tr['sp_l1'][0]:.4g} bound={(1+m*h)**(-N):.4g}  "
           f"l2 ratio EM={tr['em_l2'][-1]/tr['em_l2'][0]:.4g} split={tr['sp_l2'][-1]/tr['sp_l2'][0]:.4g}")
 out["nonlinear"] = nl
-# ---------------- geometric ----------------
+# Geometric
 d = 8; a = 3.0; sg = 1.0; T = 20.0; P = 4000
 softplus = lambda z: np.log1p(np.exp(-np.abs(z))) + np.maximum(z, 0)   # c(z) >= 0
 geo = {}
@@ -47,7 +49,7 @@ for h in (0.05, 0.1, 0.2, 0.5, 1.0):
     geo[str(h)] = dict(neg_em=float(neg_em.mean()), neg_split=float(neg_sp.mean()), minz_em=np.sort(minz_em)[::40].tolist(), minz_sp=np.sort(minz_sp)[::40].tolist())
     print(f"geometric h={h}: negative-state paths EM={neg_em.mean():.3f} split={neg_sp.mean():.3f}")
 out["geometric"] = geo
-# ---------------- convergence ----------------
+# Convergence
 def sp_path(inc, h, z0, s, drift_step):
     z = z0.copy()
     for k in range(inc.shape[1]):

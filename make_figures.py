@@ -1,4 +1,4 @@
-"""Figures 1-5 of the paper as one vector PDF per panel (6.5 in text width). Reads out/*.json, writes figs/*.pdf."""
+"""Figures 1-5, one vector PDF per panel (6.5 in text width). Reads out/*.json, writes figs/*.pdf."""
 import json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -41,7 +41,7 @@ u = json.load(open("out/uncertainty.json")); mo = json.load(open("out/motivating
 agg = json.load(open("out/classification_agg.json")); pd = json.load(open("out/classification_paired.json"))
 
 
-# ===== Fig. 3: Euler-Maruyama against the split scheme (scalar linear model; coupled paths of the nonlinear model) =====
+# Figure 3: Euler-Maruyama against the split scheme (scalar linear model; coupled paths of the nonlinear model)
 fig, ax = panel()
 shades = {"0.5": "#F2A27A", "2.0": "#D55E00", "6.0": "#8A2E00"}
 r = sl["0.5"]; h = np.array([x["h"] for x in r])
@@ -96,7 +96,7 @@ ax.plot([], [], color="black", ls="--", lw=LW, label=r"$h=0.5$"); ax.plot([], []
 ax.legend(loc="upper center", ncol=2, handlelength=1.6, columnspacing=1.0, borderaxespad=0.1)
 save(fig, ax, "fig3c")
 
-# ===== Fig. 4: geometric-model positivity and convergence test (intervals from uncertainty.py) =====
+# Figure 4: geometric-model positivity and convergence test (intervals from uncertainty.py)
 geo_u = u["geometric"]; hk = ["0.05", "0.1", "0.2", "0.5", "1.0"]; hv = [float(k) for k in hk]
 fig, ax = panel()
 for nm, ci, col, mk in (("neg_split", "split_ci", C_SP, "s"), ("neg_em", "em_ci", C_EM, "o")):
@@ -135,7 +135,7 @@ ax.text(0.09, conv["split"][3]*0.95, "split", color=C_SP, fontsize=LAB, ha="left
 ax.set_ylim(2e-4, 0.4)
 save(fig, ax, "fig4c")
 
-# ===== Fig. 5: trained classifiers (h = 0.25, 0.5, 1, 2), markers only =====
+# Figure 5: trained classifiers (h = 0.25, 0.5, 1, 2), markers only
 hs5 = [0.25, 0.5, 1.0, 2.0]; xt = ["0.25", "0.5", "1", "2"]
 def xaxis5(ax):
     ax.set_xscale("log"); ax.set_xticks(hs5); ax.set_xticklabels(xt); logminor(ax.xaxis); ax.set_xlim(0.19, 2.65)
@@ -180,7 +180,7 @@ ax.plot([], [], color=C_LS, marker="D", ls="none", ms=MS, mew=0.8, label="LSDE")
 ax.legend(loc="upper left", ncol=3, handlelength=0.8, handletextpad=0.25, columnspacing=0.8, borderaxespad=0.05)
 save(fig, ax, "fig5c")
 
-# ===== Fig. 1 (two panels at 0.48 of the text width) and Fig. 2 (one-step factor maps, closed forms) =====
+# Figure 1 (two panels at 0.48 of the text width) and Figure 2 (one-step factor maps, closed forms)
 from matplotlib.colors import TwoSlopeNorm
 mo = json.load(open("out/motivating_examples.json")); v = json.load(open("out/coupled_paths.json"))
 WN = 3.12; H = 1.75; AXH = H-B-T                  # 0.48 x 6.5 in

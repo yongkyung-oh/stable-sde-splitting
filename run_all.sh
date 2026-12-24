@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Regenerates every figure and table of the paper from the stored classification run files (no training).
-# Usage: ./run_all.sh [path/to/main.tex]   (the optional LaTeX source enables the text checks of parity_check.py)
+# Regenerate all figures and tables from the stored classification runs (no training).
+# Usage: ./run_all.sh [path/to/main.tex]   (with the LaTeX source, parity_check.py also checks the quoted numbers)
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-python}"

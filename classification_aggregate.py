@@ -1,6 +1,9 @@
-"""Classification experiment: aggregate the 120 run files in classification/results (h = 0.25, 1, 2) and classification/results_h05 (h = 0.5) into out/classification_agg.json
-(cell means, seed standard deviations, negative-batch shares) and the seed-paired split-minus-EM differences with
-t-intervals (4 degrees of freedom) into out/classification_paired.json."""
+"""Aggregate the 120 stored classification runs.
+
+Reads classification/results (h = 0.25, 1, 2) and classification/results_h05 (h = 0.5). Writes
+out/classification_agg.json (cell means, seed standard deviations, negative-batch shares) and
+out/classification_paired.json (seed-paired split minus EM differences, t intervals with 4 dof).
+"""
 import glob, json, collections, statistics as st, numpy as np
 rows = [json.load(open(f)) for f in sorted(glob.glob("classification/results/*.json")) + sorted(glob.glob("classification/results_h05/*.json"))]
 g = collections.defaultdict(list)

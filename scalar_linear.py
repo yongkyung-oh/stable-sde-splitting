@@ -1,4 +1,4 @@
-"""Scalar linear model: SDE dZ=-mZ dt + sigma Z dW. One-step W1 factor (same-W coupling), EM vs split."""
+"""Figure 3a and Table 1: one-step W1 factor of dZ = -mZ dt + sigma Z dW, EM against the split scheme."""
 import json, numpy as np, sys
 from common import *
 rng = np.random.default_rng(0)
@@ -11,7 +11,7 @@ for sig2 in (0.5, 2.0, 6.0):
     for h in hs:
         em_cf = em_w1_factor(m, sig2, h)
         dW = rng.normal(0, np.sqrt(h), NP)
-        # pair (x0=1, y0=0): D_{n+1}/D_n; EM: 1-mh+sig dW ; split exact: exp(-mh) M
+        # x0 = 1, y0 = 0, so the factor is E|D_1|; EM multiplies by 1-mh+sig dW, the exact split by exp(-mh) M
         em_mc = np.mean(np.abs(1 - m*h + sig*dW))
         M = np.exp(sig*dW - 0.5*sig2*h)
         sp_mc = np.mean(np.exp(-m*h)*M)
@@ -20,7 +20,6 @@ for sig2 in (0.5, 2.0, 6.0):
                          split_exact=float(np.exp(-m*h)), split_impl=float(1/(1+m*h)), split_impl_mc=float(si_mc)))
     res[str(sig2)] = rows
 json.dump(res, open("out/scalar_linear.json", "w"), indent=1)
-# horizon T=6 factor
 print("# Scalar linear model: per-step W1 factor, m=1 (EM closed form / split exact / split implicit)")
 for sig2 in ("0.5", "2.0", "6.0"):
     for r in res[sig2]:

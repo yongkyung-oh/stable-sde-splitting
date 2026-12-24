@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Retrains all 120 classification runs: 3 models x 2 solvers x 4 step sizes x seeds 0-4. Resumable (existing files are skipped).
-# Runs with h = 0.25, 1, 2 go to classification/results, runs with h = 0.5 to classification/results_h05, matching the stored files.
+# Retrain all 120 classification runs: 3 models x 2 solvers x 4 step sizes x seeds 0-4.
+# Existing result files are skipped. h = 0.5 goes to results_h05/, the other step sizes to results/.
 # Usage: classification/run_training.sh [parallel_jobs=4]
 set -euo pipefail
 cd "$(dirname "$0")"

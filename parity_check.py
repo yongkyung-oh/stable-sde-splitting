@@ -21,7 +21,7 @@ print("mode:", "data and text ("+sys.argv[1]+")" if t is not None else "data onl
 sl = load("scalar_linear.json"); e = load("nonlinear_positivity_convergence.json"); v = load("coupled_paths.json"); mo = load("motivating_examples.json")
 u = load("uncertainty.json"); agg_c = load("classification_agg.json"); pair_c = load("classification_paired.json")
 
-# ---------------- closed forms and Monte Carlo experiments ----------------
+# Closed forms and Monte Carlo experiments
 chk("e^-1 = 0.368 and 2e^-2 = 0.271 (prior bound at t=1)", abs(math.exp(-1)-0.368) < 5e-4 and abs(2*math.exp(-2)-0.271) < 5e-4 and q("0.368", "0.271"))
 r = [x for x in sl["6.0"] if abs(x["h"]-1.0) < 1e-9][0]
 chk("scalar linear sigma^2=6, h=1: EM factor 1.954, split 0.368", abs(r["em_closed"]-1.954) < 5e-4 and abs(r["split_exact"]-0.368) < 5e-4, f"{r['em_closed']:.4f},{r['split_exact']:.4f}")
@@ -34,7 +34,7 @@ chk("settings table matches the scripts (scalar linear 4e5 paths, nonlinear 4e4,
     "NP = 400_000" in open("scalar_linear.py").read() and "P = 40000" in open("nonlinear_positivity_convergence.py").read() and "P = 4000" in open("nonlinear_positivity_convergence.py").read()
     and q("$4\\cdot10^5$", "$4\\cdot10^4$", "$4000$", "$0.05,0.1,0.2,0.5,1$", "$0.05,0.5,1,1.5$"))
 
-# ---------------- coupled paths (Figure 3b-c, Table 6) ----------------
+# Coupled paths (Figure 3b-c, Table 6)
 c = v["c"]
 chk("coupled paths: regenerated nonlinear path means equal nonlinear_positivity_convergence.json (EM and split, all h)",
     all(abs(c[h]["em_mean"]-e["nonlinear"][h]["em_l1"][-1]/e["nonlinear"][h]["em_l1"][0]) < 1e-9*max(1, c[h]["em_mean"]) and
@@ -46,7 +46,7 @@ chk("coupled paths: most Euler paths farther apart at h=1.5; both means contract
 pair6 = v["a"]; chk("coupled paths: split positive, EM path changes sign", min(pair6["sp_x"]+pair6["sp_y"]) > 0 and min(pair6["em_y"]) < 0 < max(pair6["em_y"][1:]))
 chk("coupled paths: EM factor boundary tends to h=2/m as sigma^2 -> 0", abs(v["b"]["boundary_h"][0]-2.0) < 0.01, f"{v['b']['boundary_h'][0]:.4f}")
 
-# ---------------- motivating (Figure 1, Tables 2-4) ----------------
+# Motivating (Figure 1, Tables 2-4)
 gbm = mo["gbm"]
 chk("motivating GBM: exact value inside the split 95% CI at every grid time", all(lo <= ex <= hi for lo, ex, hi in zip(gbm["sp_lo"], gbm["exact_at_grid"], gbm["sp_hi"])))
 chk("motivating GBM: EM closed form rho^n inside the EM 95% CI at every grid time", all(lo-1e-12 <= ex <= hi+1e-12 for lo, ex, hi in zip(gbm["em_lo"], gbm["em_closed_at_grid"], gbm["em_hi"])))
@@ -62,7 +62,7 @@ qm = e["geometric"]["0.1"]["minz_em"]
 chk("geometric minima at h=0.1: EM median a few hundredths below zero, 5% tail beyond -0.1, split minimum > 0",
     -0.05 < np.quantile(qm, 0.5) < -0.01 and np.quantile(qm, 0.05) < -0.1 and min(e["geometric"]["0.1"]["minz_sp"]) > 0)
 
-# ---------------- uncertainty intervals (Figures 3-4) ----------------
+# Uncertainty intervals (Figures 3-4)
 chk("uncertainty.py reproduces the stored scalar linear, nonlinear, geometric and convergence values with the same seeds",
     u["scalar_linear"]["reproduces_scalar_linear"] and u["nonlinear"]["reproduces_nonlinear"] and u["geometric"]["reproduces_geometric"] and u["convergence"]["reproduces_convergence"])
 em_rel = max(abs(r["em_mc"]-r["em_closed"])/r["em_closed"] for k in ("0.5", "2.0", "6.0") for r in u["scalar_linear"][k])
@@ -77,7 +77,7 @@ chk("convergence slopes 0.97 (split) and 0.60 (EM) for h <= 2^-4, step grid k=1.
     and abs(e["convergence"]["order_split"]-0.97) < 0.005 and abs(e["convergence"]["order_em"]-0.60) < 0.005 and q("$0.97$", "$0.60$", "$k=1,\\dots,8$"))
 chk("classification GSDE negative-batch share identical for all seeds in the h=0.25, 1, 2 cells", all(x["sd"] == 0 and x["n"] == 5 for k, x in u["classification_neg_per_seed"].items() if k.startswith("gsde")))
 
-# ---------------- classification (Figure 5, Table 7) ----------------
+# Classification (Figure 5, Table 7)
 cells = [f"{m}|{s}|{h}" for m in ("lsde", "lnsde", "gsde") for s in ("em", "split") for h in ("0.25", "0.5", "1.0", "2.0")]
 chk("classification: 24 cells of 5 runs, no divergence", all(k in agg_c and agg_c[k]["n"] == 5 and agg_c[k]["div"] == 0 for k in cells))
 acc = [agg_c[k]["acc"] for k in cells]
@@ -105,7 +105,7 @@ chk("classification: LSDE-type split runs identical to the EM runs (20 pairs; ev
 chk("classification: LSDE-type cell means 0.894-0.905", abs(min(agg_c[f"lsde|em|{h}"]["acc"] for h in ("0.25", "0.5", "1.0", "2.0"))-0.894) < 5e-4
     and abs(max(agg_c[f"lsde|em|{h}"]["acc"] for h in ("0.25", "0.5", "1.0", "2.0"))-0.905) < 5e-4 and q("$0.894$", "$0.905$"))
 
-# ---------------- generated tables ----------------
+# Generated tables
 for fn, keys in (("table_gbm.tex", ("0.368", "0.271")), ("table_nonlinear_ratio.tex", ("14.1", "0.0186", "0.0256")), ("table_scalar_factor.tex", ("1.954", "0.368")),
                  ("table_classification.tex", ("& 0.5 &", "0.885", r"$0.894\pm0.004$", r"LSDE & Split & 0.25 & $0.905\pm0.004$"))):
     chk(f"generated {fn} contains {keys}", all(k in table(fn) for k in keys))

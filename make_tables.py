@@ -1,7 +1,7 @@
-"""Appendix tables of the paper (LaTeX tabular bodies). Reads out/*.json, writes out/table_*.tex."""
+"""Appendix tables as LaTeX tabular bodies. Reads out/*.json, writes out/table_*.tex."""
 import json
 from common import em_w1_factor
-# ---- from Table 1 (scalar linear model) ----
+# Table 1 (scalar linear model)
 sl=json.load(open("out/scalar_linear.json"))
 L=[r"\begin{tabular}{rrrrrr}", r"\toprule", r"$h$ & EM, $\sigma^2=0.5$ & EM, $\sigma^2=2$ & EM, $\sigma^2=6$ & Split (exact) & Split (implicit) \\ \midrule"]
 for h in (0.1,0.25,0.5,1.0,2.0,4.0):
@@ -13,7 +13,7 @@ for h in (0.1,0.25,0.5,1.0,2.0,4.0):
 L+= [r"\bottomrule", r"\end{tabular}"]
 open("out/table_scalar_factor.tex","w").write("\n".join(L)+"\n"); print("\n".join(L))
 
-# ---- from Tables 2-4 (motivating examples) and Table 6 (nonlinear model distances) ----
+# Tables 2-4 (motivating examples) and Table 6 (nonlinear model distances)
 v = json.load(open("out/coupled_paths.json")); mo = json.load(open("out/motivating_examples.json"))
 c = v["c"]
 L = [r"\begin{tabular}{rrrrrrrr}", r"\toprule",
@@ -44,7 +44,7 @@ L += [r"\bottomrule", r"\end{tabular}"]
 open("out/table_positivity.tex", "w").write("\n".join(L)+"\n")
 print(open("out/table_nonlinear_ratio.tex").read()); print(open("out/table_gbm.tex").read())
 
-# ---- from Table 7 (classification experiment) ----
+# Table 7 (classification experiment)
 a = json.load(open("out/classification_agg.json"))
 L = [r"\begin{tabular}{llcccc}", r"\toprule", r"Model & Solver & $h$ & Test accuracy & Train loss & Negative batches \\ \midrule"]
 for m in ("lnsde", "gsde", "lsde"):

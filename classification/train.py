@@ -1,7 +1,9 @@
-"""Classification experiment: small LSDE / LNSDE / GSDE-type classifier on a learnable synthetic irregular task; Euler-Maruyama vs Lie-Trotter split solver.
-One run per invocation. CPU only. Usage:
-  python train.py --model {lsde,lnsde,gsde} --solver {em,split} --h 1.0 --seed 0 --out results
-Writes results/<model>_<solver>_h<h>_s<seed>.json
+"""One training run of the classification experiment (CPU).
+
+Small LSDE-, LNSDE- or GSDE-type classifier on a synthetic irregular time series task, integrated with
+Euler-Maruyama or the Lie-Trotter split solver. Writes <out>/<model>_<solver>_h<h>_s<seed>.json.
+
+    python train.py --model {lsde,lnsde,gsde} --solver {em,split} --h 1.0 --seed 0 --out results
 """
 import argparse, json, math, os, time
 import numpy as np
@@ -32,9 +34,9 @@ args = p.parse_args()
 torch.set_num_threads(args.threads)
 
 def make_data(n, seed, nobs):
-    """Task: class c in {0,1} has mean level (2c-1)*mu; observations = level + obs_sd*N(0,1); irregular gaps
-    Exp(2) clipped to [0.5, 6]. The label needs evidence from many observations (best single-observation accuracy
-    is about 0.62; the optimal mean-threshold rule reaches about 0.93)."""
+    """Class c in {0,1} has mean level (2c-1)*mu; each observation is the level plus obs_sd*N(0,1).
+    Gaps are Exp(2) clipped to [0.5, 6]. One observation alone gives about 0.62 accuracy; the
+    mean-threshold rule reaches about 0.93."""
     g = np.random.default_rng(20_000 + seed)
     y = g.integers(0, 2, n)
     gaps = np.clip(g.exponential(2.0, (n, nobs)), 0.5, 6.0)

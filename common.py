@@ -1,4 +1,4 @@
-"""Shared helpers for the Monte Carlo experiments: closed-form Euler-Maruyama factor, test drifts, one-step maps. numpy only."""
+"""Helpers shared by the Monte Carlo scripts: closed-form EM factor, test drifts, one-step maps."""
 import numpy as np
 from math import erf, exp, sqrt, pi
 
@@ -6,15 +6,16 @@ def Phi_N(x): return 0.5*(1+erf(x/sqrt(2)))
 def phi(x): return exp(-x*x/2)/sqrt(2*pi)
 
 def em_w1_factor(m, sig2, h):
-    """Closed-form E|1-u+sqrt(s u) xi|, u=m h, s=sig2/m: one-step W1 factor of Euler-Maruyama
-    (scalar linear drift -m z, multiplicative noise sigma z, same-W coupling)."""
+    """One-step W1 factor of EM for dZ = -mZ dt + sigma Z dW under the synchronous coupling.
+
+    Returns E|1 - u + sqrt(s u) xi| with u = m h and s = sig2/m (eq. 16 of the paper)."""
     u = m*h; s = sig2/m; alpha = 1-u; beta = sqrt(s*u)          # alpha = 1-mh, beta = sigma sqrt(h) as in eq. (16)
     return alpha*(2*Phi_N(alpha/beta)-1)+2*beta*phi(alpha/beta)
 
 def f_nl(z): return -2.0*z+np.sin(z)          # one-sided Lipschitz constant -m, m=1
 
 def implicit_euler_nl(z, h, iters=40):
-    """Solve w - h f(w) = z elementwise (g'(w)=1+2h-h cos w >= 1+h > 0, Newton)."""
+    """Solve w - h f(w) = z elementwise by Newton; g'(w) = 1 + 2h - h cos w >= 1 + h > 0."""
     w = z/(1+2*h)
     for _ in range(iters):
         g = (1+2*h)*w - h*np.sin(w) - z
