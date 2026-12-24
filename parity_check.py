@@ -40,9 +40,9 @@ chk("coupled paths: regenerated nonlinear path means equal nonlinear_positivity_
     all(abs(c[h]["em_mean"]-e["nonlinear"][h]["em_l1"][-1]/e["nonlinear"][h]["em_l1"][0]) < 1e-9*max(1, c[h]["em_mean"]) and
         abs(c[h]["sp_mean"]-e["nonlinear"][h]["sp_l1"][-1]/e["nonlinear"][h]["sp_l1"][0]) < 1e-12 for h in ("0.05", "0.5", "1.0", "1.5")))
 chk("coupled paths: split paths with ratio >1 are rare (<1/2000) and the split mean is below the bound, all h",
-    all(c[h]["sp_frac_gt1"] < 5e-4 and c[h]["sp_mean"] < c[h]["bound"] for h in ("0.05", "0.5", "1.0", "1.5")) and q("almost no split path"))
+    all(c[h]["sp_frac_gt1"] < 5e-4 and c[h]["sp_mean"] < c[h]["bound"] for h in ("0.05", "0.5", "1.0", "1.5")) and q("almost none of the split samples"))
 chk("coupled paths: most Euler paths farther apart at h=1.5; both means contract at h=0.5",
-    c["1.5"]["em_frac_gt1"] > 0.5 and c["0.5"]["em_mean"] < 1 and c["0.5"]["sp_mean"] < 1 and q("most Euler paths"), f"{c['1.5']['em_frac_gt1']:.3f}")
+    c["1.5"]["em_frac_gt1"] > 0.5 and c["0.5"]["em_mean"] < 1 and c["0.5"]["sp_mean"] < 1 and q("most Euler--Maruyama samples"), f"{c['1.5']['em_frac_gt1']:.3f}")
 ci6 = load("coupled_paths_intervals.json")
 chk("coupled paths intervals: coupled_paths_intervals.py reproduces the stored means, medians and shares; split upper 95% limit below the bound, all h",
     ci6["reproduces_coupled_paths"] and all(ci6[h]["sp_mean"]+ci6[h]["sp_hw"] < ci6[h]["bound"] and ci6[h]["em_share_ci"][0] <= ci6[h]["em_share"] <= ci6[h]["em_share_ci"][1] for h in ("0.05", "0.5", "1.0", "1.5")))
@@ -86,14 +86,14 @@ chk("classification: 24 cells of 5 runs, no divergence", all(k in agg_c and agg_
 acc = [agg_c[k]["acc"] for k in cells]
 chk("classification: cell means in [0.89, 0.91], minimum single run 0.88, maximum seed sd 0.012",
     min(acc) >= 0.89-5e-4 and max(acc) <= 0.91 and abs(min(agg_c[k]["min_acc"] for k in cells)-0.88) < 0.0051 and abs(max(agg_c[k]["sd"] for k in cells)-0.012) < 0.0006
-    and q("$0.89$ and $0.91$", "$0.88$", "$0.012$"), f"{min(acc):.3f}-{max(acc):.3f}")
+    and q("$0.89$ to $0.91$", "$0.88$", "$0.012$"), f"{min(acc):.3f}-{max(acc):.3f}")
 chk("classification: reference rule accuracy 0.925", all(abs(agg_c[k]["ref"]-0.925) < 5e-4 for k in cells) and q("$0.925$"))
 d3 = max(abs(agg_c[f"{m}|em|{h}"]["acc"]-agg_c[f"{m}|split|{h}"]["acc"]) for m in ("lnsde", "gsde") for h in ("0.25", "0.5", "1.0", "2.0"))
 chk("classification: largest solver difference 0.015", abs(d3-0.015) < 0.0006 and abs(pair_c["max_abs_mean"]-0.015) < 5e-4 and q("$0.015$"))
 exc = [k for k, x in pair_c.items() if "|" in k and not k.startswith("lsde") and not (x["ci_lo"] <= 0 <= x["ci_hi"])]
 chk("classification: exactly one of eight paired intervals excludes 0 (LNSDE, h=2: 0.015 [0.009, 0.021])",
     exc == ["lnsde|2.0"] and abs(pair_c["lnsde|2.0"]["ci_lo"]-0.009) < 5e-4 and abs(pair_c["lnsde|2.0"]["ci_hi"]-0.021) < 5e-4
-    and q("seven of the eight", "eight comparisons", "[$0.009,0.021$]"))
+    and q("seven of the eight", "$0.05/8$", "[$0.009,0.021$]"))
 chk("classification: paired values at h=0.5 and GSDE h=1 (-0.002 [-0.011,0.007]; 0.003 [-0.005,0.011]; -0.007)",
     abs(pair_c["lnsde|0.5"]["mean"]+0.002) < 5e-4 and abs(pair_c["lnsde|0.5"]["ci_lo"]+0.011) < 5e-4 and abs(pair_c["lnsde|0.5"]["ci_hi"]-0.007) < 5e-4
     and abs(pair_c["gsde|0.5"]["mean"]-0.003) < 5e-4 and abs(pair_c["gsde|0.5"]["ci_lo"]+0.005) < 5e-4 and abs(pair_c["gsde|0.5"]["ci_hi"]-0.011) < 5e-4

@@ -1,6 +1,6 @@
 # Exact-noise splitting for multiplicative-noise neural SDEs
 
-Code for the paper *Step-Size-Uniform Wasserstein Contraction for Multiplicative-Noise Neural SDEs: Exact-Noise Splitting and a Coupling Analysis* (YongKyung Oh, 2026).
+Code for the paper *Wasserstein Contraction for Multiplicative-Noise Neural Stochastic Differential Equations* (YongKyung Oh, Dong-Young Lim and Sungil Kim, 2026).
 
 [![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg)](#citation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -71,10 +71,9 @@ The paper builds on *Stable Neural Stochastic Differential Equations in Analyzin
 ## Citation
 
 ```bibtex
-@article{oh2026stepsize,
-  title   = {Step-Size-Uniform Wasserstein Contraction for Multiplicative-Noise Neural {SDEs}:
-             Exact-Noise Splitting and a Coupling Analysis},
-  author  = {Oh, YongKyung},
+@article{oh2026wasserstein,
+  title   = {Wasserstein Contraction for Multiplicative-Noise Neural Stochastic Differential Equations},
+  author  = {Oh, YongKyung and Lim, Dong-Young and Kim, Sungil},
   journal = {arXiv preprint (identifier to be added)},
   year    = {2026}
 }
